@@ -2,14 +2,14 @@
 import os
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
-# Load environment variables
 load_dotenv()
+
+MODEL = "gemini-3.8-flash"
 
 
 def get_client():
-    """Create a Gemini API client."""
-
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
@@ -18,15 +18,17 @@ def get_client():
     return genai.Client(api_key=api_key)
 
 
-def ask_llm(prompt: str) -> str:
-    """Send a prompt to Gemini and return its response."""
-
+def ask_llm(prompt, tools=None):
     client = get_client()
 
+    config = types.GenerateContentConfig(
+        tools=tools or []
+    )
+
     response = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt
+        model=MODEL,
+        contents=prompt,
+        config=config
     )
 
     return response.text or "No response received."
-
