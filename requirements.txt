@@ -1,1 +1,7 @@
 
+google-genai
+python-dotenv
+streamlit
+pandas
+pytest
+
